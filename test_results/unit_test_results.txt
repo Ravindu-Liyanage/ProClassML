@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.14/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/ravinduforuniversity/Desktop/Programing Project /project/ProClassML
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.11.0
+collecting ... collected 19 items
+
+tests/test_cli.py::test_parse_arguments_defaults PASSED                  [  5%]
+tests/test_cli.py::test_main_runs_end_to_end_and_writes_results[knn] PASSED [ 10%]
+tests/test_cli.py::test_main_runs_end_to_end_and_writes_results[random_forest] PASSED [ 15%]
+tests/test_cli.py::test_main_rejects_invalid_train_size PASSED           [ 21%]
+tests/test_data.py::test_load_data_labels_from_filename_and_removes_shared_ids PASSED [ 26%]
+tests/test_data.py::test_load_data_custom_prefix_and_no_prefix PASSED    [ 31%]
+tests/test_data.py::test_load_data_without_txt_files_raises_error PASSED [ 36%]
+tests/test_data.py::test_clean_dataset_removes_empty_and_duplicate_sequences PASSED [ 42%]
+tests/test_evaluation.py::test_confusion_table_counts_and_labels PASSED  [ 47%]
+tests/test_evaluation.py::test_prediction_table_marks_correct_predictions PASSED [ 52%]
+tests/test_evaluation.py::test_feature_importance_table_is_sorted_descending PASSED [ 57%]
+tests/test_evaluation.py::test_write_metrics_creates_summary_file PASSED [ 63%]
+tests/test_features.py::test_clean_sequence_uppercases_and_removes_invalid_characters PASSED [ 68%]
+tests/test_features.py::test_sequence_features_known_values PASSED       [ 73%]
+tests/test_features.py::test_sequence_features_empty_sequence_raises_error PASSED [ 78%]
+tests/test_features.py::test_build_feature_table_shape_and_index PASSED  [ 84%]
+tests/test_models.py::test_build_model_knn_is_scaled_pipeline_with_requested_k PASSED [ 89%]
+tests/test_models.py::test_build_model_random_forest_settings PASSED     [ 94%]
+tests/test_models.py::test_build_model_unknown_name_raises_error PASSED  [100%]
+
+============================== 19 passed in 1.95s ==============================
