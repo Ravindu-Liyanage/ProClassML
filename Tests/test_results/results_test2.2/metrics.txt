@@ -1,0 +1,23 @@
+Model: random_forest
+Train size: 0.8
+Random seed: 42
+Training proteins: 120
+Testing proteins: 30
+Accuracy: 0.9000
+
+                precision    recall  f1-score   support
+
+   DNA_binding       1.00      0.80      0.89        10
+          GPCR       1.00      0.90      0.95        10
+protein_kinase       0.77      1.00      0.87        10
+
+      accuracy                           0.90        30
+     macro avg       0.92      0.90      0.90        30
+  weighted avg       0.92      0.90      0.90        30
+
+
+Confusion matrix:
+                        Predicted: DNA_binding  Predicted: GPCR  Predicted: protein_kinase
+Actual: DNA_binding                          8                0                          2
+Actual: GPCR                                 0                9                          1
+Actual: protein_kinase                       0                0                         10

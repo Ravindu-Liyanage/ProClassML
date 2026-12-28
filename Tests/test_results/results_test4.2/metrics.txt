@@ -1,0 +1,23 @@
+Model: random_forest
+Train size: 0.8
+Random seed: 42
+Training proteins: 527
+Testing proteins: 132
+Accuracy: 0.8485
+
+                      precision    recall  f1-score   support
+
+   mouse_DNA_binding       0.80      0.89      0.84        44
+          mouse_GPCR       0.93      0.89      0.91        44
+mouse_protein_kinase       0.83      0.77      0.80        44
+
+            accuracy                           0.85       132
+           macro avg       0.85      0.85      0.85       132
+        weighted avg       0.85      0.85      0.85       132
+
+
+Confusion matrix:
+                              Predicted: mouse_DNA_binding  Predicted: mouse_GPCR  Predicted: mouse_protein_kinase
+Actual: mouse_DNA_binding                               39                      1                                4
+Actual: mouse_GPCR                                       2                     39                                3
+Actual: mouse_protein_kinase                             8                      2                               34
