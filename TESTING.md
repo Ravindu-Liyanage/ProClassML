@@ -442,11 +442,12 @@ Test 1 is left out of this comparison because its classes and sample sizes diffe
 
 ## 4. Unit tests
 
-**Purpose:** check that the individual functions in `ProClassML.py` behave correctly, separately from the model results.
+**Purpose:** check that the individual functions of the program behave correctly, separately from the model results.
 
-- **Test file:** `test_ProClassML.py`
+- **Test folder:** `tests/` (one test file per module in `proclass/`)
 - **Framework:** pytest 9.2.0, Python 3.14.0 (macOS)
-- **Command:**
+- **Configuration:** `pytest.ini` (sets the project root as the import path and `tests/` as the test folder)
+- **Command (run from the project's top folder):**
 
 ```bash
 python3 -m pytest -v | tee test_results/unit_test_results.txt
@@ -454,17 +455,31 @@ python3 -m pytest -v | tee test_results/unit_test_results.txt
 
 - **Output file:** `test_results/unit_test_results.txt`
 
-| # | Test | Function | What it checks | Result |
-|---|---|---|---|---|
-| 1 | test_clean_sequence_uppercases_and_removes_invalid_characters | clean_sequence | Letters are uppercased, and spaces, newlines and non-amino-acid characters are removed | Passed |
-| 2 | test_sequence_features_known_values | sequence_features | Length, hydrophobic/negative/positive fractions, charge proxy, frequency of A and entropy match values calculated by hand for the sequence "AADE" | Passed |
-| 3 | test_sequence_features_empty_sequence_raises_error | sequence_features | A sequence with no valid amino acids raises a ValueError | Passed |
-| 4 | test_build_feature_table_shape_and_index | build_feature_table | The table has one row per protein and 27 feature columns, and keeps the original index | Passed |
-| 5 | test_load_data_labels_from_filename_and_removes_shared_ids | load_data | Class labels come from file names (the "human_" prefix is stripped), and proteins found in more than one class are removed | Passed |
+| # | Test file | Test | Function | What it checks | Result |
+|---|---|---|---|---|---|
+| 1 | test_features.py | test_clean_sequence_uppercases_and_removes_invalid_characters | clean_sequence | Letters are uppercased, and spaces, newlines and non-amino-acid characters are removed | Passed |
+| 2 | test_features.py | test_sequence_features_known_values | sequence_features | Length, hydrophobic/negative/positive fractions, charge proxy, frequency of A and entropy match values calculated by hand for the sequence "AADE" | Passed |
+| 3 | test_features.py | test_sequence_features_empty_sequence_raises_error | sequence_features | A sequence with no valid amino acids raises a ValueError | Passed |
+| 4 | test_features.py | test_build_feature_table_shape_and_index | build_feature_table | The table has one row per protein and 27 feature columns, and keeps the original index | Passed |
+| 5 | test_data.py | test_load_data_labels_from_filename_and_removes_shared_ids | load_data | Class labels come from file names (the "human_" prefix is stripped), and proteins found in more than one class are removed | Passed |
+| 6 | test_data.py | test_load_data_custom_prefix_and_no_prefix | load_data, label_from_filename | A custom prefix (`mouse_`) is stripped, and an empty prefix keeps the full file name | Passed |
+| 7 | test_data.py | test_load_data_without_txt_files_raises_error | load_data | A folder without .txt files raises a FileNotFoundError | Passed |
+| 8 | test_data.py | test_clean_dataset_removes_empty_and_duplicate_sequences | clean_dataset | Sequences with no valid amino acids and duplicate sequences are removed | Passed |
+| 9 | test_models.py | test_build_model_knn_is_scaled_pipeline_with_requested_k | build_model | KNN is a scaled pipeline that uses the requested number of neighbours | Passed |
+| 10 | test_models.py | test_build_model_random_forest_settings | build_model | The random forest uses the requested number of trees, seed and balanced class weights | Passed |
+| 11 | test_models.py | test_build_model_unknown_name_raises_error | build_model | An unknown model name raises a ValueError | Passed |
+| 12 | test_evaluation.py | test_confusion_table_counts_and_labels | confusion_table | Counts and row/column labels are correct | Passed |
+| 13 | test_evaluation.py | test_prediction_table_marks_correct_predictions | prediction_table | Correct and incorrect predictions are marked correctly | Passed |
+| 14 | test_evaluation.py | test_feature_importance_table_is_sorted_descending | feature_importance_table | Features are ordered from highest to lowest importance | Passed |
+| 15 | test_evaluation.py | test_write_metrics_creates_summary_file | write_metrics | The metrics file is created and contains the model, accuracy and confusion matrix | Passed |
+| 16 | test_cli.py | test_parse_arguments_defaults | parse_arguments | Default values for model, train size, seed, k, number of trees and prefix are correct | Passed |
+| 17 | test_cli.py | test_main_runs_end_to_end_and_writes_results[knn] | main, run | The full KNN pipeline runs on small synthetic data and writes predictions, confusion matrix and metrics files | Passed |
+| 18 | test_cli.py | test_main_runs_end_to_end_and_writes_results[random_forest] | main, run | The full random forest pipeline runs and also writes the feature importance file | Passed |
+| 19 | test_cli.py | test_main_rejects_invalid_train_size | run | A train size outside 0 to 1 raises a ValueError | Passed |
 
-**Result:** 5 passed, 0 failed (1.77 s).
+**Result:** 19 passed, 0 failed (1.95 s).
 
-**Not unit tested:** `parse_arguments` and `main`, because they read the command line and write result files. They are covered by the full runs in the model tests (Tests 1 to 4).
+**Note on test data:** the end-to-end tests (17 and 18) use small synthetic data created in a temporary folder. They check that the pipeline runs and writes its output files. They do not reproduce the model results, which are covered by Tests 1 to 4.
 
 
 ## 5. Limitations
